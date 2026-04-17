@@ -3,6 +3,7 @@
 **Course:** Speech Understanding  
 **Assignment:** Programming Assignment 2  
 **Name:** Doddi Venkatesh  
+**GitHub Link:** `https://github.com/m24de3084-lgtm/SU_Assign_2.git`
 
 ## 1. Introduction
 
