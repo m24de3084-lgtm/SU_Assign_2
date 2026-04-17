@@ -136,16 +136,4 @@ Expected outputs go into `outputs/`:
 - `spoof_metrics.json`
 - `fgsm_metrics.json`
 
-## Model References
 
-- STT: `openai/whisper-small`
-- TTS: `facebook/mms-tts-mai`
-- Speaker embedding proxy: `facebook/wav2vec2-base`
-
-## Report Advice
-
-Use this repo as your implementation base, but in the report make sure you clearly distinguish:
-
-- what is fully implemented here
-- what you manually corrected or fine-tuned
-- what assumptions were made for Hinglish phonology and LRL translation
