@@ -1,0 +1,51 @@
+youtube_url: "https://youtu.be/ZPUtA3W-7_I?si=wCClM6UD1HmuYHTa"
+segment_start: "02:20:00"
+segment_duration_sec: 600
+sample_rate: 22050
+
+paths:
+  raw_dir: "data/raw"
+  outputs_dir: "outputs"
+  original_wav: "outputs/original_segment.wav"
+  denoised_wav: "outputs/denoised_segment.wav"
+  transcript_json: "outputs/transcript.json"
+  lid_pseudo_labels_json: "outputs/lid_pseudo_labels.json"
+  unified_ipa_txt: "outputs/unified_ipa.txt"
+  translated_txt: "outputs/translated_mai.txt"
+  speaker_embedding_pt: "outputs/speaker_embedding.pt"
+  prosody_alignment_json: "outputs/prosody_alignment.json"
+  final_wav: "outputs/output_LRL_cloned.wav"
+  spoof_metrics_json: "outputs/spoof_metrics.json"
+  fgsm_metrics_json: "outputs/fgsm_metrics.json"
+  voice_reference_wav: "data/student_voice_ref.wav"
+  syllabus_terms: "resources/syllabus_terms.txt"
+  translation_dictionary_csv: "resources/maithili_dictionary.csv"
+  lid_model_pt: "outputs/lid_model.pt"
+  spoof_model_pt: "outputs/spoof_model.pt"
+
+models:
+  stt_model: "openai/whisper-base"
+  tts_model: "facebook/mms-tts-mai"
+  speaker_model: "facebook/wav2vec2-base"
+
+transcription:
+  input_audio: "original_wav"
+  language: null
+  task: "transcribe"
+  bias_strength: 0.0
+  max_new_tokens: 128
+  chunk_length_s: 15
+  stride_length_s: 0
+  batch_size: 1
+
+lid:
+  frame_ms: 20
+  hop_ms: 10
+  batch_size: 16
+  epochs: 5
+  learning_rate: 0.001
+
+anti_spoof:
+  batch_size: 8
+  epochs: 5
+  learning_rate: 0.001
